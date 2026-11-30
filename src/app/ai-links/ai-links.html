@@ -1,0 +1,54 @@
+<div class="karpathy-shell">
+  <main class="karpathy-container">
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a routerLink="/" class="back-link">&larr; stanislav ruzicka</a>
+        <span class="mono-muted">/ai</span>
+      </div>
+      <h1>AI &amp; Machine Learning Resources</h1>
+      <p class="subtitle">
+        A curated reading &amp; watching list for learning how modern AI works—from first-principles neural nets to frontier research.
+      </p>
+    </header>
+
+    <hr class="divider" />
+
+    <section class="resource-list" aria-label="AI and Machine Learning links">
+      @for (item of resources; track item.id) {
+        <article class="resource-item">
+          <div class="resource-meta">
+            <span class="item-index">[{{ item.id }}]</span>
+            <span class="item-tag">{{ item.tag }}</span>
+            <span class="item-author">{{ item.author }}</span>
+          </div>
+
+          <h2 class="resource-title">
+            <a [href]="item.url" target="_blank" rel="noopener noreferrer">
+              {{ item.title }}
+              <span class="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </h2>
+
+          <p class="resource-desc">{{ item.description }}</p>
+
+          @if (item.secondaryUrl && item.secondaryLabel) {
+            <div class="resource-secondary">
+              <span class="mono-muted">also:</span>
+              <a [href]="item.secondaryUrl" target="_blank" rel="noopener noreferrer">
+                {{ item.secondaryLabel }} &#8599;
+              </a>
+            </div>
+          }
+        </article>
+      }
+    </section>
+
+    <hr class="divider" />
+
+    <footer class="page-footer">
+      <p class="mono-muted">
+        Minimalist, content-first layout inspired by <a href="https://karpathy.ai/" target="_blank" rel="noopener noreferrer">karpathy.ai</a>.
+      </p>
+    </footer>
+  </main>
+</div>
