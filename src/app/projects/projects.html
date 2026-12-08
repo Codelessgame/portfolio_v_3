@@ -2,6 +2,11 @@
   <div class="projects-header">
     <h2>{{ t('projects.title') }}</h2>
     <p class="subtitle">{{ t('projects.subtitle') }}</p>
+    <a routerLink="/ai" class="ai-resources-link">
+      <mat-icon class="ai-link-icon">auto_awesome</mat-icon>
+      <span>{{ currentLang() === 'en' ? 'AI & ML Learning Resources (/ai)' : 'Zdroje pro studium AI a ML (/ai)' }}</span>
+      <mat-icon class="ai-link-arrow">arrow_forward</mat-icon>
+    </a>
   </div>
 
   <!-- Resources Library: Searchable & Filterable grid -->

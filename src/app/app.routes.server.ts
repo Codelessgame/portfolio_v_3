@@ -2,7 +2,8 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 
 const projectParams = async () => [
   { id: 'railway' },
-  { id: 'digit' }
+  { id: 'digit' },
+  { id: 'ai-presentation' }
 ];
 
 export const serverRoutes: ServerRoute[] = [

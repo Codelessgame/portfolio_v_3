@@ -57,6 +57,31 @@
     "date_en": "June 9, 2026",
     "date_cs": "9. června 2026"
   },
+  "ai-presentation": {
+    "category": "project",
+    "projectCategory": "ai",
+    "name": "Neural Networks Presentation & AI Resources",
+    "link": "/ai",
+    "author": "Manim, Python, Deep Learning",
+    "image": "ai_presentation_neural_network.jpg",
+    "status": "finished",
+    "tags": [
+      "Neural Networks",
+      "Perceptron",
+      "ReLU",
+      "Manim",
+      "Deep Learning",
+      "AI",
+      "Presentation"
+    ],
+    "pinned": true,
+    "title_en": "Neural Networks Presentation & AI Resources",
+    "title_cs": "Prezentace o neuronových sítích a AI zdroje",
+    "desc_en": "Visual slides and Manim animations explaining perceptrons, ReLU activation, and multi-layer neural networks — paired with a curated /ai resource hub.",
+    "desc_cs": "Vizuální slajdy a animace v Manimu vysvětlující perceptron, aktivaci ReLU a vícevrstvé neuronové sítě — propojené s rozcestníkem /ai.",
+    "date_en": "December 2026",
+    "date_cs": "Prosinec 2026"
+  },
   "music": {
     "category": "project",
     "projectCategory": "ai",

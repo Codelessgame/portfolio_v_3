@@ -145,5 +145,62 @@
         "caption_cs": "Vzorky číslic 0 až 9 o rozměrech 28x28 pixelů v odstínech šedi z datové sady MNIST."
       }
     ]
+  },
+  {
+    "id": "ai-presentation",
+    "category": "ai",
+    "icon": "auto_awesome",
+    "title_en": "Neural Networks Presentation & AI Resources",
+    "title_cs": "Prezentace o neuronových sítích a AI zdroje",
+    "subtitle_en": "Visualizing perceptrons, activation functions, and multi-layer neural networks with Manim — plus a curated /ai learning hub for the audience",
+    "subtitle_cs": "Vizualizace perceptronů, aktivačních funkcí a vícevrstvých neuronových sítí pomocí Manimu — spolu s rozcestníkem /ai pro posluchače",
+    "date_en": "December 2026",
+    "date_cs": "Prosinec 2026",
+    "status": "finished",
+    "github": "",
+    "tags": ["Neural Networks", "Perceptron", "ReLU", "Manim", "Deep Learning", "AI", "Presentation"],
+    "heroImage": "ai_presentation_neural_network.jpg",
+    "overview_en": "For my presentation on how neural networks work, I created custom Manim-style diagrams to break down the math visually—starting from a single perceptron with ReLU activation up to a full multi-layer network classifying handwritten digits. Visitors scanning the QR code from the slides land on the dedicated /ai resources page.",
+    "overview_cs": "Pro svou prezentaci o fungování neuronových sítí jsem připravil vlastní vizualizace ve stylu Manimu, které srozumitelně ukazují matematiku od jediného perceptronu s aktivací ReLU až po vícevrstvou síť rozpoznávající rukou psané číslice. Návštěvníci po naskenování QR kódu ze slajdů najdou všechny doporučené odkazy na stránce /ai.",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title_en": "The Perceptron & ReLU Activation",
+        "title_cs": "Perceptron a aktivační funkce ReLU",
+        "desc_en": "A single artificial neuron takes weighted inputs (x1, x2 multiplied by weights w1, w2), sums them together, and passes the result through an activation function such as ReLU(z) = max(0, z) to produce the output prediction.",
+        "desc_cs": "Jediný umělý neuron vezme vážené vstupy (x1, x2 vynásobené vahami w1, w2), sečte je a výsledek pošle do aktivační funkce — například ReLU(z) = max(0, z) — čímž vznikne výstupní predikce.",
+        "image": "ai_presentation_perceptron.png",
+        "imageCaption_en": "Presentation slide illustrating a perceptron with inputs, weights, weighted sum, and ReLU activation",
+        "imageCaption_cs": "Slajd z prezentace znázorňující perceptron se vstupy, vahami, váženým součtem a aktivací ReLU"
+      },
+      {
+        "stepNumber": 2,
+        "title_en": "Multi-Layer Neural Networks (MNIST Digits)",
+        "title_cs": "Vícevrstvé neuronové sítě (číslice MNIST)",
+        "desc_en": "Stacking neurons into layers lets the network build hierarchical representations: 784 input pixels flow through hidden layers that learn edges and shapes, ending at 10 output neurons representing digits 0 through 9.",
+        "desc_cs": "Skládáním neuronů do vrstev dokáže síť postupně rozpoznávat složitější vzory: 784 vstupních pixelů prochází skrytými vrstvami pro detekci hran a tvarů až po 10 výstupních neuronů pro číslice 0 až 9.",
+        "image": "ai_presentation_neural_network.jpg",
+        "imageCaption_en": "Presentation diagram of a multi-layer neural network classifying a handwritten digit '3'",
+        "imageCaption_cs": "Schéma vícevrstvé neuronové sítě klasifikující rukou psanou číslici 3"
+      }
+    ],
+    "assets": [
+      {
+        "type": "image",
+        "src": "ai_presentation_perceptron.png",
+        "title_en": "The Perceptron Diagram",
+        "title_cs": "Schéma perceptronu",
+        "caption_en": "Perceptron diagram with inputs, weights, weighted sum, and ReLU(z) = max(0, z).",
+        "caption_cs": "Schéma perceptronu se vstupy, vahami, váženým součtem a funkcí ReLU(z) = max(0, z)."
+      },
+      {
+        "type": "image",
+        "src": "ai_presentation_neural_network.jpg",
+        "title_en": "Multi-Layer Neural Network",
+        "title_cs": "Vícevrstvá neuronová síť",
+        "caption_en": "MNIST digit classification network from 784 input pixels to 10 digit outputs.",
+        "caption_cs": "Síť pro klasifikaci číslic MNIST od 784 vstupních pixelů po 10 výstupních tříd."
+      }
+    ]
   }
 ]

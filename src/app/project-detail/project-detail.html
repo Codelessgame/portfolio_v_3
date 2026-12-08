@@ -39,6 +39,12 @@
 
       <!-- Action Buttons (GitHub & Asset Library Button) -->
       <div class="action-buttons-row">
+        @if (project().id === 'ai-presentation') {
+          <a routerLink="/ai" class="action-btn github-btn">
+            <mat-icon>auto_awesome</mat-icon>
+            <span>{{ currentLang() === 'en' ? 'Open AI Learning Resources (/ai)' : 'Otevřít zdroje pro AI (/ai)' }}</span>
+          </a>
+        }
         @if (project().github) {
           <a [href]="project().github" target="_blank" class="action-btn github-btn">
             <mat-icon>code</mat-icon>
