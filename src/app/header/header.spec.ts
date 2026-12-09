@@ -20,4 +20,17 @@ describe('Header', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render download link for only the full CV', () => {
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('a.cv-download-btn')
+    ) as HTMLAnchorElement[];
+
+    expect(links.length).toBe(1);
+    expect(links[0].getAttribute('href')).toMatch(/Stanislav_Ruzicka_CV\.pdf$/);
+    expect(links[0].getAttribute('download')).toBe('Stanislav_Ruzicka_CV.pdf');
+    expect(
+      fixture.nativeElement.querySelector('a[download="Stanislav_Ruzicka_CV_Aldi.pdf"]')
+    ).toBeNull();
+  });
 });

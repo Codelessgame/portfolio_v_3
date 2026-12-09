@@ -7,8 +7,24 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const inputHtml = path.join(rootDir, 'cv', 'cv.html');
-const outputPdf = path.join(rootDir, 'public', 'Stanislav_Ruzicka_CV.pdf');
+const CV_TARGETS = [
+  {
+    id: 'main',
+    inputHtml: path.join(rootDir, 'cv', 'cv.html'),
+    outputPdf: path.join(rootDir, 'public', 'Stanislav_Ruzicka_CV.pdf'),
+    expectedPages: 2,
+    previewFile: 'cv_preview_full.png',
+    previewHeight: 2250,
+  },
+  {
+    id: 'aldi',
+    inputHtml: path.join(rootDir, 'cv', 'cv-aldi.html'),
+    outputPdf: path.join(rootDir, 'public', 'Stanislav_Ruzicka_CV_Aldi.pdf'),
+    expectedPages: 1,
+    previewFile: 'cv_aldi_preview_full.png',
+    previewHeight: 1123,
+  },
+];
 
 function findBrowserExecutable() {
   const candidates = [
@@ -36,16 +52,17 @@ function countPdfPages(pdfBuffer) {
   return pageMatches ? pageMatches.length : 0;
 }
 
-function main() {
+function generateTarget(target, browserPath, previewDir) {
+  const { id, inputHtml, outputPdf, expectedPages, previewFile, previewHeight } = target;
+
   if (!fs.existsSync(inputHtml)) {
-    throw new Error(`Input HTML not found: ${inputHtml}`);
+    throw new Error(`Input HTML not found for target "${id}": ${inputHtml}`);
   }
 
   fs.mkdirSync(path.dirname(outputPdf), { recursive: true });
-  const browserPath = findBrowserExecutable();
   const fileUrl = pathToFileURL(inputHtml).href;
 
-  console.log(`Generating CV PDF using: ${browserPath}`);
+  console.log(`Generating [${id}] CV PDF using: ${browserPath}`);
   execFileSync(
     browserPath,
     [
@@ -66,28 +83,28 @@ function main() {
 
   const pdfBytes = fs.readFileSync(outputPdf);
   if (pdfBytes.length < 1024) {
-    throw new Error(`Generated PDF is unexpectedly small (${pdfBytes.length} bytes)`);
+    throw new Error(`Generated PDF for "${id}" is unexpectedly small (${pdfBytes.length} bytes)`);
   }
 
   const pageCount = countPdfPages(pdfBytes);
   console.log(`Generated ${outputPdf} (${pdfBytes.length} bytes, ${pageCount} page(s)).`);
 
-  if (pageCount !== 2) {
-    throw new Error(`Expected exactly 2 pages in CV PDF, got ${pageCount}. Adjust cv/cv.html spacing.`);
+  if (pageCount !== expectedPages) {
+    throw new Error(
+      `Expected exactly ${expectedPages} page(s) in [${id}] CV PDF, got ${pageCount}. Adjust ${path.relative(rootDir, inputHtml)} spacing.`
+    );
   }
 
-  const previewIdx = process.argv.indexOf('--preview');
-  if (previewIdx !== -1) {
-    const previewDir = process.argv[previewIdx + 1] || path.join(rootDir, '.cv-preview');
+  if (previewDir) {
     fs.mkdirSync(previewDir, { recursive: true });
-    const fullPreviewPng = path.join(previewDir, 'cv_preview_full.png');
+    const fullPreviewPng = path.join(previewDir, previewFile);
     execFileSync(
       browserPath,
       [
         '--headless=new',
         '--disable-gpu',
         '--no-sandbox',
-        '--window-size=794,2250',
+        `--window-size=794,${previewHeight}`,
         '--hide-scrollbars',
         '--virtual-time-budget=5000',
         `--screenshot=${fullPreviewPng}`,
@@ -96,6 +113,24 @@ function main() {
       { stdio: 'inherit' }
     );
     console.log(`Saved full preview screenshot to ${fullPreviewPng}`);
+  }
+}
+
+function main() {
+  const onlyArg = process.argv.find((arg) => arg.startsWith('--only='));
+  const onlyId = onlyArg ? onlyArg.slice('--only='.length) : null;
+
+  const targets = onlyId ? CV_TARGETS.filter((t) => t.id === onlyId) : CV_TARGETS;
+  if (targets.length === 0) {
+    throw new Error(`Unknown --only target "${onlyId}". Valid targets: ${CV_TARGETS.map((t) => t.id).join(', ')}`);
+  }
+
+  const previewIdx = process.argv.indexOf('--preview');
+  const previewDir = previewIdx !== -1 ? process.argv[previewIdx + 1] || path.join(rootDir, '.cv-preview') : null;
+
+  const browserPath = findBrowserExecutable();
+  for (const target of targets) {
+    generateTarget(target, browserPath, previewDir);
   }
 }
 

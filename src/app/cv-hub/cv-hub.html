@@ -1,0 +1,49 @@
+<div class="cv-shell">
+  <main class="cv-container">
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a routerLink="/" class="back-link">&larr; stanislav ruzicka</a>
+        <span class="mono-muted">/cv</span>
+      </div>
+      <h1>CV Downloads</h1>
+      <p class="subtitle">
+        Direct PDF downloads for each version of my CV.
+      </p>
+    </header>
+
+    <hr class="divider" />
+
+    <section class="cv-list" aria-label="CV PDF versions">
+      @for (cv of cvs; track cv.id) {
+        <article class="cv-card">
+          <div class="cv-meta">
+            <span class="item-index">[{{ cv.id }}]</span>
+            <span class="item-tag">{{ cv.tag }}</span>
+            <span class="item-submeta">{{ cv.meta }}</span>
+          </div>
+
+          <h2 class="cv-title">{{ cv.title }}</h2>
+          <p class="cv-desc">{{ cv.description }}</p>
+
+          <div class="cv-actions">
+            <a
+              class="cv-btn cv-btn--primary"
+              [href]="cvUrl(cv.filename)"
+              [attr.download]="cv.filename"
+            >
+              Download PDF
+            </a>
+            <a
+              class="cv-btn cv-btn--secondary"
+              [href]="cvUrl(cv.filename)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF &#8599;
+            </a>
+          </div>
+        </article>
+      }
+    </section>
+  </main>
+</div>

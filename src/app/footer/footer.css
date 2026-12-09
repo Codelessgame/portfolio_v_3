@@ -29,17 +29,33 @@
 }
 
 .footer-left {
+  position: relative;
   flex: 1;
   min-width: 250px;
 }
 
 .footer-logo {
+  display: inline-block;
+  vertical-align: middle;
   font-family: 'Outfit', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.15rem;
   color: var(--cyan, #1bc198);
   transition: text-shadow 0.3s ease;
+}
+
+.secret-cv-trigger {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  width: 64px;
+  height: 36px;
+  opacity: 0;
+  background: transparent;
+  border: none;
+  cursor: default;
+  text-decoration: none;
 }
 
 .footer-logo:hover {
@@ -208,6 +224,13 @@
 
   .footer-left {
     min-width: 100%;
+  }
+
+  .secret-cv-trigger {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    margin-left: 0;
   }
 
   .footer-right {

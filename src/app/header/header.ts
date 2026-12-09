@@ -30,10 +30,13 @@ export class Header implements OnChanges, OnInit, OnDestroy {
   private platformLocation = inject(PlatformLocation);
   currentLang = this.ts.currentLang;
 
-  get cvUrl(): string {
+  private get normalizedBaseHref(): string {
     const base = this.platformLocation.getBaseHrefFromDOM() || '/';
-    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-    return `${normalizedBase}Stanislav_Ruzicka_CV.pdf`;
+    return base.endsWith('/') ? base : `${base}/`;
+  }
+
+  get cvUrl(): string {
+    return `${this.normalizedBaseHref}Stanislav_Ruzicka_CV.pdf`;
   }
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
