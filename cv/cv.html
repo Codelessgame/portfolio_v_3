@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stanislav Růžička — Curriculum Vitae</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1e293b;
+      font-size: 9.2pt;
+      line-height: 1.38;
+    }
+
+    .sheet {
+      position: relative;
+      width: 210mm;
+      height: 296.5mm;
+      margin: 0 auto;
+      padding: 11.5mm 14mm 16mm 14mm;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+    }
+
+    .sheet.page-2 {
+      padding: 10mm 14mm 15mm 14mm;
+    }
+
+    .sheet.page-2 .cont-header {
+      margin-bottom: 6px;
+    }
+
+    .sheet.page-2 .section {
+      margin-bottom: 6px;
+    }
+
+    .sheet.page-2 .section-title {
+      margin-bottom: 4px;
+    }
+
+    .sheet.page-2 .entry {
+      margin-bottom: 4.8px;
+    }
+
+    .sheet.page-2 .entry-title {
+      font-size: 9.25pt;
+    }
+
+    .sheet.page-2 .entry-tech,
+    .sheet.page-2 .entry-loc {
+      font-size: 7.8pt;
+    }
+
+    .sheet.page-2 ul.bullets li {
+      font-size: 8.4pt;
+      line-height: 1.29;
+      margin-bottom: 1.2px;
+    }
+
+    .sheet.page-2 .skills-grid {
+      gap: 4px 12px;
+    }
+
+    .sheet.page-2 .skill-group,
+    .sheet.page-2 .lang-row {
+      font-size: 8.25pt;
+      line-height: 1.28;
+    }
+
+    .sheet.page-2 .extra-list li {
+      font-size: 8.2pt;
+      line-height: 1.27;
+      margin-bottom: 1.8px;
+    }
+
+    .sheet:last-of-type {
+      page-break-after: auto;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .sheet {
+        margin: 0;
+      }
+    }
+
+    a {
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header (Page 1) */
+    .cv-header {
+      border-bottom: 2px solid #0f9d7a;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cv-header-left {
+      flex: 1 1 auto;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 21pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .cv-headline {
+      margin: 3px 0 6px 0;
+      font-size: 10.2pt;
+      font-weight: 600;
+      color: #0f9d7a;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 8.4pt;
+      color: #334155;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .contact-dot {
+      color: #94a3b8;
+    }
+
+    .cv-header-right {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .updated-badge {
+      display: inline-block;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      font-size: 7.8pt;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Continuation header (Page 2) */
+    .cont-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid #0f9d7a;
+      padding-bottom: 5px;
+      margin-bottom: 9px;
+    }
+
+    .cont-name {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.03em;
+    }
+
+    .cont-meta {
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 9px;
+    }
+
+    .section-title {
+      margin: 0 0 5px 0;
+      font-size: 10.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-accent {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #0f9d7a;
+      border-radius: 2px;
+    }
+
+    .profile-text {
+      margin: 0;
+      color: #334155;
+      font-size: 9pt;
+      line-height: 1.42;
+      text-align: left;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 7px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .entry-date {
+      font-size: 8.3pt;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 1px;
+      margin-bottom: 2px;
+    }
+
+    .entry-role {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .entry-loc {
+      font-size: 8.2pt;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .entry-tech {
+      font-size: 8pt;
+      color: #475569;
+      font-style: italic;
+    }
+
+    ul.bullets {
+      margin: 2px 0 0 0;
+      padding-left: 14px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.8px;
+      color: #334155;
+      font-size: 8.75pt;
+      line-height: 1.35;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+    }
+
+    .skill-group {
+      font-size: 8.55pt;
+      line-height: 1.35;
+      color: #334155;
+    }
+
+    .skill-group strong {
+      color: #0f172a;
+    }
+
+    .lang-row {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 8.55pt;
+      color: #334155;
+    }
+
+    .lang-row strong {
+      color: #0f172a;
+    }
+
+    /* Compact Extracurricular list */
+    .extra-list {
+      margin: 0;
+      padding-left: 14px;
+    }
+
+    .extra-list li {
+      margin-bottom: 2.5px;
+      font-size: 8.55pt;
+      line-height: 1.34;
+      color: #334155;
+    }
+
+    .extra-list li strong {
+      color: #0f172a;
+    }
+
+    /* Running Footer */
+    .sheet-footer {
+      position: absolute;
+      left: 14mm;
+      right: 14mm;
+      bottom: 7mm;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.7pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <section class="sheet" id="page-1">
+    <header class="cv-header">
+      <div class="cv-header-left">
+        <h1 class="cv-name">STANISLAV RŮŽIČKA</h1>
+        <div class="cv-headline">Mechatronics Engineering Student · Embedded Systems, AI &amp; Software</div>
+        <div class="contact-row">
+          <span class="contact-item">Eindhoven / Geldrop, Netherlands</span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item"><a href="mailto:stanik.ruzicka@gmail.com">stanik.ruzicka@gmail.com</a></span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">+31 6 59142206</span>
+        </div>
+        <div class="contact-row" style="margin-top: 2px;">
+          <span class="contact-item">Portfolio: <a href="https://codelessgame.github.io/portfolio_v_3/">codelessgame.github.io/portfolio_v_3</a></span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">GitHub: <a href="https://github.com/Codelessgame">github.com/Codelessgame</a></span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">Printables: <a href="https://www.printables.com/@kaiserkacelo_2245045/models">@kaiserkacelo_2245045</a></span>
+          <span class="contact-dot">·</span>
+          <span class="contact-item">Art: <a href="https://www.instagram.com/stanislav_ruza">@stanislav_ruza</a></span>
+        </div>
+      </div>
+      <div class="cv-header-right">
+        <span class="updated-badge">Last updated: December 9, 2026</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-accent"></span>Profile</h2>
+      <p class="profile-text">
+        First-year BSc Mechatronics student at Fontys University of Applied Sciences (Eindhoven) building at the intersection of software, AI, and embedded hardware. Hands-on experience spanning mechanical engineering &amp; CAD (Autodesk Fusion 360, SolidWorks, 3D printing), electronics &amp; embedded systems (ESP32, Arduino, CAN bus, KiCad PCB design), and software/AI (Python, C/C++, TypeScript/Angular, from-scratch neural networks and Transformers in NumPy and PyTorch). Bilingual IB Diploma graduate (Math AA HL, Physics HL, English B HL) with technical inventory, industrial logistics, and international event operations experience.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-accent"></span>Education</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Fontys University of Applied Sciences</span>
+          <span class="entry-date">Sept 2026 – Present (Expected 2030)</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Bachelor of Science in Mechatronics</span>
+          <span class="entry-loc">Eindhoven, Netherlands</span>
+        </div>
+        <ul class="bullets">
+          <li>Interdisciplinary, practice-driven engineering curriculum uniting mechanical design, electronics, and software/robotics.</li>
+          <li><strong>SIM1 (Smart Industry Manufacturing 1):</strong> Designing and building an autonomous line-following AGV proof-of-concept for warehouse logistics within a €100 budget.</li>
+          <li><strong>Project 0 &amp; Lab Practicals:</strong> Developed a motorized rotating crane and ping-pong ball gripper prototype (Arduino motor control, SolidWorks CAD, mechanical fabrication) alongside Basic Electronics and Basic Mechanics labs.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Gymnázium Rokycany</span>
+          <span class="entry-date">Sept 2022 – June 2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">International Baccalaureate (IB) Diploma Programme &amp; Czech Maturita</span>
+          <span class="entry-loc">Rokycany, Czech Republic</span>
+        </div>
+        <ul class="bullets">
+          <li>Completed a 4-year grammar school track: two years of bilingual Czech-English foundation followed by the 2-year IB Diploma Programme taught entirely in English (<em>Vysvědčení o maturitní zkoušce</em>).</li>
+          <li><strong>Higher Level (HL):</strong> Mathematics: Analysis &amp; Approaches, Physics, English B. <strong>Standard Level (SL):</strong> Chemistry, Geography, Czech A: Literature.</li>
+          <li><strong>Mathematics IA:</strong> Built a computational physics/math model calculating shadow areas of 3D convex shapes using 3D vector analysis and the Shoelace formula.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Primary School T.G.M. Rokycany</span>
+          <span class="entry-date">Sept 2013 – June 2022</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Elementary &amp; Lower Secondary Education</span>
+          <span class="entry-loc">Rokycany, Czech Republic</span>
+        </div>
+        <ul class="bullets">
+          <li>Regular district-round competitor in the Mathematical Olympiad, Pythagoriáda, and Mathematical Kangaroo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-accent"></span>Work Experience</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">SMS CZ s.r.o. (Agricultural Machinery Manufacturer)</span>
+          <span class="entry-date">Aug 1 – Aug 20, 2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Mechanical Parts &amp; Technical Inventory Assistant</span>
+          <span class="entry-loc">Rokycany, Czech Republic</span>
+        </div>
+        <ul class="bullets">
+          <li>Conducted physical inventory audits of mechanical replacement parts across manufacturing storage.</li>
+          <li>Measured and cross-referenced unlabeled physical components against exploded-view engineering drawings to accurately identify, catalog, and update stock records.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Stadion FC Viktoria Plzeň</span>
+          <span class="entry-date">June 2025 – Dec 2025</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Food Kiosk Operator &amp; Matchday Service</span>
+          <span class="entry-loc">Pilsen, Czech Republic</span>
+        </div>
+        <ul class="bullets">
+          <li>Prepared and served food, processed customer payments, and managed rapid stock replenishment during high-volume football matchday halftime rushes, maintaining calm and speed under pressure.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Lidl Distribution Center</span>
+          <span class="entry-date">April 2025</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Order Picker &amp; Warehouse Logistics Operative</span>
+          <span class="entry-loc">Pilsen, Czech Republic</span>
+        </div>
+        <ul class="bullets">
+          <li>Picked, assembled, and staged bulk store pallet orders in a high-throughput distribution center using barcode scanning and digital warehouse management systems.</li>
+          <li>Operated pallet jacks in strict compliance with industrial safety protocols and spatial load-optimization workflows.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">PPA Arena</span>
+          <span class="entry-date">June 2023 – June 2024</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-role">Paintball Event Organizer &amp; Field Marshal</span>
+          <span class="entry-loc">Czech Republic</span>
+        </div>
+        <ul class="bullets">
+          <li>Organized, delivered safety briefings for, and refereed paintball matches for groups of up to 90 participants; guided international visitors in English and foundational German.</li>
+          <li>Routinely inspected, cleaned, and maintained pneumatic paintball markers, protective gear, and high-pressure air systems; handled fee collection and event concessions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="sheet-footer">
+      <span>Stanislav Růžička — Curriculum Vitae · Last updated: December 9, 2026</span>
+      <span>Page 1 of 2</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <section class="sheet page-2" id="page-2">
+    <div class="cont-header">
+      <span class="cont-name">STANISLAV RŮŽIČKA · Curriculum Vitae</span>
+      <span class="cont-meta">Last updated: December 9, 2026</span>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-accent"></span>Technical &amp; Engineering Projects</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Model Railway CAN Bus &amp; ESP32 Switch Controller · <a href="https://github.com/Codelessgame/Arduino">github.com/Codelessgame/Arduino</a></span>
+          <span class="entry-date">Nov 2024 – June 2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">ESP32, Arduino, C++, CAN Bus (MCP2515 / SPI), Wi-Fi Web GUI, SG90 Servos, 3D Printing</span>
+          <span class="entry-loc">Finished</span>
+        </div>
+        <ul class="bullets">
+          <li>Engineered a wireless turnout-control system for a 3+ meter public model-railway exhibition at Chotěšov Monastery, allowing visitors to flip junctions from any phone browser via an ESP32 Wi-Fi Access Point (<code>192.168.4.1</code>).</li>
+          <li>Connected distributed Arduino nodes over a CAN bus network (MCP2515 over SPI) to eliminate long servo wiring, actuating under-table SG90 servos in custom 3D-printed mounts with calibrated angles and limit microswitches for frog polarization.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Autonomous Guided Vehicle (AGV) — Fontys SIM1 Team Project</span>
+          <span class="entry-date">Nov 2026 – Present</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Arduino Mega 2560, C++, DC Motors, H-Bridge Driver, DC-DC Step-Down, Line &amp; Marker Sensors</span>
+          <span class="entry-loc">Ongoing</span>
+        </div>
+        <ul class="bullets">
+          <li>Co-developing an autonomous line-following warehouse AGV proof-of-concept (simulated client: Blinkend B.V.) within a €100 hardware budget, tracking black lines and detecting double-bar pause markers under unloaded and loaded payloads.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">NumPy MNIST Digit Recognizer (From Scratch) · <a href="https://github.com/Codelessgame/digit-program">github.com/Codelessgame/digit-program</a></span>
+          <span class="entry-date">June 2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Python, NumPy, Pandas, Matplotlib, Backpropagation, Gradient Descent</span>
+          <span class="entry-loc">Finished</span>
+        </div>
+        <ul class="bullets">
+          <li>Implemented a multi-layer neural network from scratch in pure Python and NumPy (zero ML frameworks), coding forward passes, backpropagation, and gradient descent on normalized 28×28 MNIST digit matrices (~95% accuracy after 300 epochs).</li>
+          <li>Added trained-weight serialization and an interactive test viewer comparing live network predictions against ground-truth labels.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">NumPy Attention Music Generator</span>
+          <span class="entry-date">June 2026 (Ongoing)</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Python, NumPy, Self-Attention, PrettyMIDI, Backpropagation</span>
+          <span class="entry-loc">Ongoing</span>
+        </div>
+        <ul class="bullets">
+          <li>Built a Transformer self-attention mechanism and backpropagation from scratch in pure Python/NumPy, training on MIDI sequences to generate original piano melodies note by note.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Small Language Model (SLM)</span>
+          <span class="entry-date">June 2026 – Present</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Python, PyTorch, Decoder-Only Transformer, Tokenization</span>
+          <span class="entry-loc">Ongoing</span>
+        </div>
+        <ul class="bullets">
+          <li>Designing and pre-training a lightweight decoder-only Transformer language model from scratch in PyTorch, covering sub-word tokenization, attention blocks, and training loops.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Neural Networks Presentation &amp; AI Learning Hub · <a href="https://codelessgame.github.io/portfolio_v_3/ai">codelessgame.github.io/portfolio_v_3/ai</a></span>
+          <span class="entry-date">Dec 2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Manim, Deep Learning Visualization, Angular</span>
+          <span class="entry-loc">Finished</span>
+        </div>
+        <ul class="bullets">
+          <li>Created a visual technical talk explaining perceptrons, ReLU activation, sub-word tokenization, Softmax, backpropagation, and calculus prerequisites with custom Manim-style diagrams and a QR-linked <code>/ai</code> learning hub.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Personal Portfolio Website (Angular SSR) · <a href="https://codelessgame.github.io/portfolio_v_3/">codelessgame.github.io/portfolio_v_3</a></span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Angular 21, TypeScript, Angular Material, Apache ECharts, GitHub Actions CI/CD</span>
+          <span class="entry-loc">Ongoing</span>
+        </div>
+        <ul class="bullets">
+          <li>Built a bilingual (EN/CZ) portfolio application from scratch featuring an interactive radial ECharts skills network, milestone timeline, searchable project &amp; learning library, and automated static SSR deployment to GitHub Pages.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">RC Car CAD &amp; 3D Printing / Fabrication · <a href="https://www.printables.com/@kaiserkacelo_2245045/models">Printables Profile</a></span>
+          <span class="entry-date">Mar 2024 – Present</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-tech">Autodesk Fusion 360, Blender, Prusa MK4, PrusaSlicer, PLA / PETG</span>
+          <span class="entry-loc">Ongoing</span>
+        </div>
+        <ul class="bullets">
+          <li>Modeled custom mechanical chassis and parts for a remote-controlled car in Fusion 360 (Mar–Dec 2024); operate a Prusa MK4 FDM printer for rapid prototyping of brackets, servo mounts, and engineering enclosures.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-accent"></span>Technical Skills &amp; Languages</h2>
+      <div class="skills-grid">
+        <div class="skill-group"><strong>Programming &amp; AI:</strong> Python (NumPy, Pandas, Matplotlib, PrettyMIDI, Manim), PyTorch, C++, C, TypeScript, JavaScript, Angular, HTML/CSS, SQL &amp; Firebase Firestore (basic)</div>
+        <div class="skill-group"><strong>Embedded &amp; Electronics:</strong> Arduino (Uno, Mega 2560), ESP32, CAN Bus (MCP2515), SPI, SG90 Servos, KiCad EDA (schematic &amp; PCB design), H-bridge motor drivers</div>
+        <div class="skill-group"><strong>Mechanical &amp; CAD:</strong> Autodesk Fusion 360, SolidWorks, Blender, 3D Printing (Prusa MK4, PrusaSlicer, PLA/PETG), Technical Exploded-View Drawings, Part Measurement</div>
+        <div class="skill-group"><strong>Tools &amp; Operations:</strong> Git, GitHub, VS Code, Linux, Microsoft 365, Google Workspace, Krita, Canva, QGIS, Inventory Auditing, Barcode/WMS Warehouse Logistics</div>
+      </div>
+      <div class="lang-row">
+        <strong>Languages:</strong> Czech (Native / C2) · English (Advanced / C1–C2; IB Diploma taught entirely in English) · German (Foundational / A1–A2) · Spanish (Beginner / A1–A2)
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-accent"></span>Extracurriculars, Volunteering &amp; Interests</h2>
+      <ul class="extra-list">
+        <li><strong>Chotěšov Monastery Restoration &amp; Model Railway (IB CAS Service, Sept 2024 – June 2026):</strong> Volunteered in restoring historical halls and building public exhibitions; engineered the interactive ESP32/CAN-bus track switch installation.</li>
+        <li><strong>Robotics Club — SVČ RADOVÁNEK, Pilsen (Sept 2024 – June 2025):</strong> Built independent mentored hardware projects; learned custom KiCad PCB design and multi-microcontroller communication protocols.</li>
+        <li><strong>Centrum Robotiky Plzeň (Sept 2019 – June 2020):</strong> Built an autonomous line-tracking car with Arduino Uno, camera sensor, and 3D-modeled components.</li>
+        <li><strong>Fine Arts — ZUŠ Elementary Art School (Sept 2017 – June 2026):</strong> Nine years of painting, drawing, and ceramics, evolving into technology-inspired conceptual artwork (<a href="https://www.instagram.com/stanislav_ruza">@stanislav_ruza</a>).</li>
+        <li><strong>Athletics &amp; Sports:</strong> Long-distance running (1,000 m+) with AC Falcon Rokycany (2017–2022); youth football with FK Rokycany (2013–2017); indoor rock climbing club (2017–2019); rugby trial (2025).</li>
+      </ul>
+    </section>
+
+    <footer class="sheet-footer">
+      <span>Stanislav Růžička — Curriculum Vitae · Last updated: December 9, 2026</span>
+      <span>Page 2 of 2</span>
+    </footer>
+  </section>
+
+</body>
+</html>

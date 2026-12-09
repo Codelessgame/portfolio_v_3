@@ -4,7 +4,18 @@
     <button mat-button (click)="navigateToLibrary()">{{ t('nav.projects') }}</button>
     
     <span class="spacer"></span>
-    
+
+    <a
+      class="cv-download-btn"
+      [href]="cvUrl"
+      download="Stanislav_Ruzicka_CV.pdf"
+      [attr.aria-label]="t('nav.cv_aria')"
+    >
+      <mat-icon class="cv-icon" aria-hidden="true">download</mat-icon>
+      <span class="cv-label-full">{{ t('nav.cv') }}</span>
+      <span class="cv-label-short">{{ t('nav.cv_short') }}</span>
+    </a>
+
     <button class="lang-segmented-pill" (click)="toggleLanguage()" [attr.aria-label]="currentLang() === 'en' ? 'Switch to Czech' : 'Přepnout do angličtiny'">
       <span class="lang-thumb" [class.is-cs]="currentLang() === 'cs'"></span>
       <span class="lang-label" [class.active]="currentLang() === 'en'">EN</span>

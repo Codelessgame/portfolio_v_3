@@ -28,6 +28,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     // Navigation / Header
     'nav.home': 'Home',
     'nav.projects': 'Library',
+    'nav.cv': 'Download CV',
+    'nav.cv_short': 'CV',
+    'nav.cv_aria': 'Download CV as PDF',
     'header.title': 'STANISLAV RŮŽIČKA',
 
     'about.title': 'About Me',
@@ -99,6 +102,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     // Navigation / Header
     'nav.home': 'Domů',
     'nav.projects': 'Knihovna',
+    'nav.cv': 'Stáhnout CV',
+    'nav.cv_short': 'CV',
+    'nav.cv_aria': 'Stáhnout životopis v PDF',
     'header.title': 'STANISLAV RŮŽIČKA',
 
     'about.title': 'O mně',

@@ -3,7 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, PlatformLocation } from '@angular/common';
 import { Star } from './star/star';
 import { TranslationService } from '../translation.service';
 import { LibraryNavigationService } from '../library-navigation.service';
@@ -27,7 +27,14 @@ export class Header implements OnChanges, OnInit, OnDestroy {
   private router = inject(Router);
   private libraryNav = inject(LibraryNavigationService);
   private homeNav = inject(HomeNavigationService);
+  private platformLocation = inject(PlatformLocation);
   currentLang = this.ts.currentLang;
+
+  get cvUrl(): string {
+    const base = this.platformLocation.getBaseHrefFromDOM() || '/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    return `${normalizedBase}Stanislav_Ruzicka_CV.pdf`;
+  }
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 

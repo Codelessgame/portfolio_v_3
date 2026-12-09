@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "generate:cv": "node scripts/generate-cv.mjs",
     "serve:ssr:portfolio_v_3": "node dist/portfolio_v_3/server/server.mjs"
   },
   "private": true,

@@ -89,6 +89,67 @@ h1 {
   flex: 1 1 auto;
 }
 
+/* Header CV Download Pill Button */
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.75rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--cyan, #1bc198);
+  background: rgba(27, 193, 152, 0.14);
+  border: 1px solid rgba(27, 193, 152, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.cv-download-btn:hover,
+.cv-download-btn:focus-visible {
+  background: var(--cyan, #1bc198);
+  border-color: var(--cyan, #1bc198);
+  color: #0f172a;
+  box-shadow: 0 0 14px rgba(27, 193, 152, 0.35);
+  outline: none;
+}
+
+.cv-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  padding: 0;
+}
+
+.cv-label-short {
+  display: none;
+}
+
+@media screen and (max-width: 520px) {
+  .cv-download-btn {
+    margin-right: 0.45rem;
+    padding: 0.28rem 0.6rem;
+    font-size: 0.76rem;
+    gap: 0.22rem;
+  }
+
+  .cv-label-full {
+    display: none;
+  }
+
+  .cv-label-short {
+    display: inline;
+  }
+}
+
 /* Dual Segmented Language Switcher Pill */
 .lang-segmented-pill {
   position: relative;
